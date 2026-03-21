@@ -29,7 +29,7 @@ enum MenopausePhase: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .periEarly: "Frueh"
         case .periLate: "Spaet"
-        case .menopause: "Aktiv"
+        case .menopause: "Jetzt"
         case .post: "Danach"
         }
     }
@@ -46,13 +46,13 @@ enum MenopausePhase: String, CaseIterable, Codable, Identifiable {
     var summary: String {
         switch self {
         case .periEarly:
-            "Erste Zyklusunregelmaessigkeiten. Phytooestrogene, Kalzium und Omega-3 frueh aufbauen."
+            "Wenn dein Zyklus unruhiger wird, helfen regelmaessige Mahlzeiten, Kalzium und Omega-3."
         case .periLate:
-            "Mehr Symptome und Schlafstoerungen. Fokus auf Blutzucker, Magnesium und kuehlende Mahlzeiten."
+            "Wenn Symptome haeufiger werden, achte auf Schlaf, Magnesium und leichte Mahlzeiten."
         case .menopause:
-            "Dauerhaft niedriges Oestrogen. Protein, Knochengesundheit und Vitamin D priorisieren."
+            "Jetzt helfen proteinreiche Mahlzeiten, Kalzium und Vitamin D besonders."
         case .post:
-            "Langfristige Herz-, Knochen- und Stoffwechselgesundheit stehen im Vordergrund."
+            "Halte Energie und Knochen mit guten Mahlzeiten und genug Bewegung stabil."
         }
     }
 
@@ -120,13 +120,13 @@ enum SymptomType: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .hotFlash: "Hitzewallung"
+        case .hotFlash: "Hitzewallungen"
         case .sleepQuality: "Schlafqualitaet"
         case .sleepHours: "Schlafdauer"
         case .nightSweat: "Nachtschweiss"
         case .mood: "Stimmung"
-        case .jointPain: "Gelenkschmerz"
-        case .brainFog: "Brain Fog"
+        case .jointPain: "Gelenkschmerzen"
+        case .brainFog: "Klarer Kopf"
         }
     }
 

@@ -54,7 +54,7 @@ struct FoodCatalogRepository: FoodRepository {
                 isPhyto: false,
                 symbol: "shippingbox",
                 tags: [],
-                benefit: "OpenFoodFacts",
+                benefit: "Online gefunden",
                 brand: brand
             )
         }

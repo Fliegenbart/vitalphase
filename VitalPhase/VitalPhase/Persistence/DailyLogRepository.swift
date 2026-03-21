@@ -8,6 +8,7 @@ protocol DailyLogRepository {
     func saveSymptomEntry(type: SymptomType, severity: Double, value: Double, localDate: String, timestamp: Date) throws
     func saveSupplementEntry(key: String, taken: Bool, localDate: String) throws
     func deleteMealEntry(id: String) throws
+    func deleteAccountData(for userID: String) throws
 }
 
 @MainActor
@@ -186,6 +187,43 @@ final class SwiftDataDailyLogRepository: DailyLogRepository {
             context.delete(entry)
             try context.save()
         }
+    }
+
+    func deleteAccountData(for userID: String) throws {
+        let profiles = try context.fetch(FetchDescriptor<UserProfileEntity>(
+            predicate: #Predicate { $0.id == userID }
+        ))
+        let logs = try context.fetch(FetchDescriptor<DailyLogEntity>(
+            predicate: #Predicate { $0.userID == userID }
+        ))
+        let meals = try context.fetch(FetchDescriptor<MealEntryEntity>(
+            predicate: #Predicate { $0.userID == userID }
+        ))
+        let symptoms = try context.fetch(FetchDescriptor<SymptomEntryEntity>(
+            predicate: #Predicate { $0.userID == userID }
+        ))
+        let supplements = try context.fetch(FetchDescriptor<SupplementEntryEntity>(
+            predicate: #Predicate { $0.userID == userID }
+        ))
+        let reminders = try context.fetch(FetchDescriptor<ReminderPreferenceEntity>(
+            predicate: #Predicate { $0.userID == userID }
+        ))
+        let entitlements = try context.fetch(FetchDescriptor<SubscriptionEntitlementEntity>(
+            predicate: #Predicate { $0.userID == userID }
+        ))
+        let tombstones = try context.fetch(FetchDescriptor<SyncTombstoneEntity>(
+            predicate: #Predicate { $0.userID == userID }
+        ))
+
+        profiles.forEach { context.delete($0) }
+        logs.forEach { context.delete($0) }
+        meals.forEach { context.delete($0) }
+        symptoms.forEach { context.delete($0) }
+        supplements.forEach { context.delete($0) }
+        reminders.forEach { context.delete($0) }
+        entitlements.forEach { context.delete($0) }
+        tombstones.forEach { context.delete($0) }
+        try context.save()
     }
 
     func updateMenopausePhase(_ phase: MenopausePhase) throws {

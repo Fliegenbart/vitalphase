@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#faf9f5",
+              "primary-container": "#8aab8e",
+              "on-surface-variant": "#424842",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "outline": "#737972",
+              "on-secondary-container": "#5a6745",
+              "on-primary": "#ffffff",
+              "inverse-on-surface": "#f2f1ed",
+              "secondary-fixed": "#dae8be",
+              "primary-fixed-dim": "#adcfb1",
+              "surface-bright": "#faf9f5",
+              "on-secondary": "#ffffff",
+              "on-background": "#1b1c1a",
+              "inverse-surface": "#2f312e",
+              "tertiary-container": "#96a799",
+              "surface-variant": "#e3e2df",
+              "primary-fixed": "#c9ebcc",
+              "on-tertiary-container": "#2e3d32",
+              "surface-container": "#efeeea",
+              "tertiary": "#526256",
+              "surface": "#faf9f5",
+              "surface-container-highest": "#e3e2df",
+              "tertiary-fixed-dim": "#bacbbc",
+              "surface-dim": "#dbdad6",
+              "surface-container-lowest": "#ffffff",
+              "error": "#ba1a1a",
+              "on-secondary-fixed-variant": "#3f4b2c",
+              "secondary-container": "#d7e5bb",
+              "on-error-container": "#93000a",
+              "surface-tint": "#47654d",
+              "tertiary-fixed": "#d6e7d7",
+              "inverse-primary": "#adcfb1",
+              "secondary-fixed-dim": "#becca3",
+              "on-surface": "#1b1c1a",
+              "surface-container-high": "#e9e8e4",
+              "on-tertiary-fixed": "#101f15",
+              "secondary": "#566342",
+              "on-secondary-fixed": "#141f05",
+              "primary": "#47654d",
+              "on-primary-container": "#223f29",
+              "outline-variant": "#c2c8c0",
+              "surface-container-low": "#f4f4f0",
+              "on-tertiary-fixed-variant": "#3b4a3f",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed-variant": "#304d36",
+              "on-primary-fixed": "#04210e"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#faf9f5]/70 dark:bg-[#1b1c1a]/70 backdrop-blur-xl shadow-[0_8px_32px_rgba(27,28,26,0.04)]">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container border border-outline-variant/15">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Portrait of a smiling mature woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWIVtophBR011w_gNqyt7xkueegJAOfMSIa4VLNX4BuRDZgdXx2aAeKfP9DZ-r1fcnII6mgQ1LZU94hMlPxxxBZmUWSSgykplgVl3pnMEvVmu0pTBFUlYHopXsGYNhBViB02a60AbAa2MEaX5aEkHds5XEneA4rTtPQ60tqMV-8WDwkG0PniTLA2q6icjKfQAwQRb1jsBVZZkzkFlL0jn7nhXYhxJi5fu-cG1rShAgbmhyGWhyttt-2uiCH-tJ7ksw1RiUZPzJLxhU"/>
+</div>
+</div>
+<h1 class="font-headline text-2xl font-semibold tracking-tight text-[#47654d] dark:text-[#8aab8e]">Vital Nourish</h1>
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#47654d] dark:text-[#8aab8e]">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-2xl mx-auto space-y-8">
+<!-- Search Section -->
+<section class="space-y-6">
+<div class="bg-surface-container-low rounded-[28px] p-1.5 flex gap-1 shadow-sm">
+<button class="flex-1 py-2.5 px-4 rounded-[22px] bg-white text-primary text-sm font-medium shadow-sm transition-all">Local Library</button>
+<button class="flex-1 py-2.5 px-4 rounded-[22px] text-on-surface-variant text-sm font-medium hover:bg-surface-container transition-all">OpenFoodFacts</button>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="w-full bg-surface-container border-none rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant" placeholder="Search foods, brands, or recipes..." type="text"/>
+</div>
+</section>
+<!-- Meal Picker Chips -->
+<section>
+<div class="flex gap-3 overflow-x-auto hide-scrollbar -mx-6 px-6">
+<button class="flex-shrink-0 bg-gradient-to-br from-[#47654d] to-[#8aab8e] text-white px-6 py-2.5 rounded-full font-medium text-sm shadow-md">Breakfast</button>
+<button class="flex-shrink-0 bg-surface-container-high text-on-secondary-container px-6 py-2.5 rounded-full font-medium text-sm hover:bg-surface-variant transition-colors">Lunch</button>
+<button class="flex-shrink-0 bg-surface-container-high text-on-secondary-container px-6 py-2.5 rounded-full font-medium text-sm hover:bg-surface-variant transition-colors">Dinner</button>
+<button class="flex-shrink-0 bg-surface-container-high text-on-secondary-container px-6 py-2.5 rounded-full font-medium text-sm hover:bg-surface-variant transition-colors">Snacks</button>
+</div>
+</section>
+<!-- Search Results (Logged Items Template) -->
+<section class="space-y-4">
+<div class="flex items-end justify-between px-2">
+<h2 class="font-headline text-xl font-bold text-on-surface">Recent Additions</h2>
+<span class="text-xs font-medium text-primary tracking-wider uppercase">View Library</span>
+</div>
+<!-- Food Card 1 -->
+<div class="bg-surface-container-lowest rounded-[32px] p-4 flex gap-4 shadow-[0_8px_32px_rgba(27,28,26,0.02)] border border-outline-variant/5">
+<div class="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0">
+<img alt="Avocado Toast" class="w-full h-full object-cover" data-alt="Gourmet avocado toast with radish and sprouts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9GsX8wE-ygAZuEKwlZmSpl0MEuudxgFpdsgyrlIQ-vBbFYCyI1tvcduF8-Fioqvpg8yKO8OhvWbdeUgnqBrZEXliUts4I6aTrPak_LXGPz48eHWMyOkoy7gvsrgUegA2pAZgjosItuh-dcUy96AhsOxr-t5xX_jvVF5ZGloB2YAIzarMxo_akMiwJ9L48AHKdG7Ktz3be0Zg20C9o88VcIedQQNab9HbbzIgz_n25-dm3Pfqla9OwEgRuiKYAApDaYIgsKtg3nbaK"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline font-semibold text-on-surface">Avocado Toast</h3>
+<p class="text-xs text-on-surface-variant">240 kcal • Per Slice</p>
+</div>
+<button class="text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex gap-3 text-[11px] font-semibold tracking-tight">
+<span class="text-primary">PRO 8g</span>
+<span class="text-secondary">CALC 45mg</span>
+</div>
+<div class="flex items-center bg-surface-container rounded-xl p-1 gap-3">
+<button class="w-7 h-7 flex items-center justify-center bg-white rounded-lg shadow-sm text-primary"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="text-xs font-bold w-6 text-center">1.5</span>
+<button class="w-7 h-7 flex items-center justify-center bg-white rounded-lg shadow-sm text-primary"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Food Card 2 -->
+<div class="bg-surface-container-lowest rounded-[32px] p-4 flex gap-4 shadow-[0_8px_32px_rgba(27,28,26,0.02)] border border-outline-variant/5">
+<div class="w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0">
+<img alt="Greek Yogurt Bowl" class="w-full h-full object-cover" data-alt="Creamy greek yogurt with honey and berries" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq76LR7I2uMeInridd8_qItF69I0A0qRLisqWXe8EdBMwI47aL75Txw7wGuiLgbdXBq11q69ZzhYXInwMznkn8aItp3sfdpJrcDlx73rRvbOymEGcHAtJW__jjIP9NiKLaFKwDT5WuYADVCx8A64JduoU1LNEf1QgMk3qLLVns7QGnTpJMSTfZkwAMjrR_7DD6sD-W0WodH32LqGem-ytqg-I6Io29HDcdDjzMzCaKCrJ2rq7UShaPQOyOdZ3YNPJzhdcZiwSDZWN7"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline font-semibold text-on-surface">Greek Yogurt</h3>
+<p class="text-xs text-on-surface-variant">150 kcal • 170g Tub</p>
+</div>
+<button class="text-outline-variant hover:text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex gap-3 text-[11px] font-semibold tracking-tight">
+<span class="text-primary">PRO 18g</span>
+<span class="text-secondary">CALC 210mg</span>
+</div>
+<button class="bg-primary text-white text-[11px] font-bold px-4 py-2 rounded-xl shadow-sm hover:opacity-90 active:scale-95 transition-all">Quick Add</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Daily Log Grouped by Meal -->
+<section class="space-y-6 pt-4">
+<h2 class="font-headline text-xl font-bold text-on-surface px-2">Today's Journal</h2>
+<!-- Breakfast Group -->
+<div class="space-y-2">
+<div class="flex items-center justify-between px-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">wb_sunny</span>
+<span class="font-bold text-sm text-on-surface">Breakfast</span>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">390 kcal</span>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-4 flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl overflow-hidden bg-surface-container">
+<img alt="Toast" class="w-full h-full object-cover" data-alt="Small thumbnail of avocado toast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8AV4_T_yquWjeX7zk5WCQJjGhexC6UeBUYYggRBdyyuI9qo1vpA_08CFZdFfjWM8LaRz5Un4pDQ0B8b2EtW8GCt5-5sI42mxPnqazK2OcBoljQwvvm0sODMJQXxW6V4xlXL78g5YXxHqSr0jDjXTpPaAOtudxNF4SBP4UWl6VEMizMnx6iFd3OSooJK72FuMXd7o-PTg1PSGU4Sv_HpLlqLwS-0IgBBEAwRSC40o_UU1Jf7f2OhEdbu_fZTzp3HZKdaA4OTQ-79e4"/>
+</div>
+<div>
+<p class="font-semibold text-sm text-on-surface">Avocado Toast</p>
+<p class="text-[11px] text-on-surface-variant">1.5 servings • 360 kcal</p>
+</div>
+</div>
+<button class="text-error/30 group-hover:text-error transition-colors p-2">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</div>
+<!-- Lunch Group -->
+<div class="space-y-2 opacity-90">
+<div class="flex items-center justify-between px-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">restaurant</span>
+<span class="font-bold text-sm text-on-surface">Lunch</span>
+</div>
+<span class="text-xs text-on-surface-variant font-medium">520 kcal</span>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-4 flex items-center justify-center border-2 border-dashed border-outline-variant/20 hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex items-center gap-2 text-primary font-medium text-sm">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Add Lunch Item</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-[#faf9f5]/70 dark:bg-[#1b1c1a]/70 backdrop-blur-xl rounded-t-[32px] border-t border-[#c2c8c0]/15 shadow-[0_-8px_32px_rgba(27,28,26,0.04)] flex justify-around items-center px-4 pb-6 pt-3">
+<button class="flex flex-col items-center justify-center text-[#566342] dark:text-[#c2c8c0] px-5 py-2 hover:bg-[#efeeea] dark:hover:bg-[#2a2b28] rounded-2xl transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Journal</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-gradient-to-br from-[#47654d] to-[#8aab8e] text-white rounded-2xl px-5 py-2 active:scale-90 duration-200">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Kitchen</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#566342] dark:text-[#c2c8c0] px-5 py-2 hover:bg-[#efeeea] dark:hover:bg-[#2a2b28] rounded-2xl transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Insights</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#566342] dark:text-[#c2c8c0] px-5 py-2 hover:bg-[#efeeea] dark:hover:bg-[#2a2b28] rounded-2xl transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Profile</span>
+</button>
+</nav>
+</body></html>

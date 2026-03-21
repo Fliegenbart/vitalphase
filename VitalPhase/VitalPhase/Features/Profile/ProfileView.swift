@@ -4,26 +4,24 @@ struct ProfileView: View {
     @Bindable var store: VitalPhaseStore
     @State private var reminderDate = Calendar.vitalPhase.date(from: DateComponents(hour: 20, minute: 0)) ?? .now
     @State private var remindersEnabled = false
+    @State private var showDeleteConfirmation = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    header
                     accountCard
                     cloudCard
                     phaseCard
                     goalsCard
                     reminderCard
                     premiumCard
-                    Button("Abmelden", role: .destructive) {
-                        Task { await store.signOut() }
-                    }
-                    .frame(maxWidth: .infinity)
-                    .buttonStyle(.bordered)
+                    actionsCard
                 }
-                .padding(16)
+                .padding(20)
             }
-            .background(Color.vitalBackground.ignoresSafeArea())
+            .background(VitalAppBackground().ignoresSafeArea())
             .navigationTitle("Profil")
             .navigationBarTitleDisplayMode(.large)
             .onAppear {
@@ -32,57 +30,101 @@ struct ProfileView: View {
                     reminderDate = Calendar.vitalPhase.date(from: DateComponents(hour: reminder.localHour, minute: reminder.localMinute)) ?? reminderDate
                 }
             }
+            .confirmationDialog(
+                "Konto jetzt loeschen?",
+                isPresented: $showDeleteConfirmation,
+                titleVisibility: .visible
+            ) {
+                Button("Konto loeschen", role: .destructive) {
+                    Task { await store.deleteAccount() }
+                }
+                Button("Abbrechen", role: .cancel) {}
+            } message: {
+                Text("Das loescht deine Daten auf diesem Geraet sofort. Falls eingerichtet, wird auch dein Konto auf dem Server geloescht.")
+            }
         }
+    }
+
+    private var header: some View {
+        VitalSectionHeader(
+            eyebrow: "Profil",
+            title: "Dein Profil",
+            detail: "Passe Phase, Ziele, Erinnerungen und dein Konto an."
+        )
     }
 
     private var accountCard: some View {
         VitalCard {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(store.session?.displayName ?? "VitalPhase")
-                    .font(.title3.bold())
-                Text(store.session?.email ?? "Apple Anmeldung")
-                    .foregroundStyle(.secondary)
-                Text("Anbieter: \(store.session?.authProviders.joined(separator: ", ") ?? "-")")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top, spacing: 12) {
+                    ZStack {
+                        Circle()
+                            .fill(Color.vitalPrimary.opacity(0.14))
+                        Image(systemName: "person.fill")
+                            .font(.vitalBody(20, weight: .semibold, relativeTo: .title3))
+                            .foregroundStyle(Color.vitalPrimary)
+                    }
+                    .frame(width: 48, height: 48)
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(store.session?.displayName ?? "VitalPhase")
+                            .font(.vitalDisplay(20, weight: .semibold, relativeTo: .headline))
+                            .foregroundStyle(.primary)
+                        Text(store.session?.email ?? "Apple-Konto")
+                            .font(.vitalBody(14, relativeTo: .subheadline))
+                            .foregroundStyle(.secondary)
+                        Text("Verbunden ueber: \(store.session?.authProviders.joined(separator: ", ") ?? "-")")
+                            .font(.vitalLabel(12, relativeTo: .caption))
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                }
             }
         }
     }
 
     private var cloudCard: some View {
-        VitalCard {
+        VitalGlassCard {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Cloud & Sync")
-                    .font(.headline)
-                Text(store.cloudStatusMessage ?? "Cloudstatus wird geladen.")
-                    .font(.subheadline)
+                HStack {
+                    Text("Deine Daten")
+                        .font(.vitalDisplay(20, weight: .semibold, relativeTo: .headline))
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    Image(systemName: "checkmark.seal.fill")
+                        .foregroundStyle(Color.vitalPrimary)
+                }
+                Text(store.cloudStatusMessage ?? "Deine Daten werden geladen.")
+                    .font(.vitalBody(14, relativeTo: .subheadline))
                     .foregroundStyle(.secondary)
             }
         }
     }
 
     private var phaseCard: some View {
-        VitalCard {
+        VitalCard(backgroundColor: .vitalSurfaceLow) {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Meine Phase")
-                    .font(.headline)
-                ForEach(MenopausePhase.allCases) { phase in
-                    Button {
-                        Task { await store.updateMenopausePhase(phase) }
-                    } label: {
-                        HStack {
-                            Label(phase.title, systemImage: phase.icon)
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            if store.profilePhase == phase {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .foregroundStyle(Color.vitalAccent)
+                Text("Deine Phase")
+                    .font(.vitalDisplay(20, weight: .semibold, relativeTo: .headline))
+                    .foregroundStyle(.primary)
+
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 12) {
+                        ForEach(MenopausePhase.allCases) { phase in
+                            Button {
+                                Task { await store.updateMenopausePhase(phase) }
+                            } label: {
+                                VitalSelectorPill(
+                                    title: phase.title,
+                                    symbol: phase.icon,
+                                    subtitle: phase.badge,
+                                    isSelected: store.profilePhase == phase
+                                )
+                                .frame(width: 180)
                             }
+                            .buttonStyle(.plain)
                         }
-                        .padding()
-                        .background((store.profilePhase == phase ? Color.orange.opacity(0.15) : Color.black.opacity(0.03)), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }
@@ -91,8 +133,9 @@ struct ProfileView: View {
     private var goalsCard: some View {
         VitalCard {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Taegliche Ziele")
-                    .font(.headline)
+                Text("Deine Tagesziele")
+                    .font(.vitalDisplay(20, weight: .semibold, relativeTo: .headline))
+                    .foregroundStyle(.primary)
                 goalRow("Kalorien", value: "\(Int(store.targets.calories)) kcal", systemImage: "flame")
                 goalRow("Protein", value: "\(Int(store.targets.protein)) g", systemImage: "figure.strengthtraining.traditional")
                 goalRow("Kalzium", value: "\(Int(store.targets.calcium)) mg", systemImage: "bone")
@@ -103,17 +146,23 @@ struct ProfileView: View {
     }
 
     private var reminderCard: some View {
-        VitalCard {
+        VitalCard(backgroundColor: .vitalSurfaceLow) {
             VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text("Erinnerung")
+                        .font(.vitalDisplay(20, weight: .semibold, relativeTo: .headline))
+                        .foregroundStyle(.primary)
+                    Spacer()
+                }
                 Toggle("Taegliche Erinnerung", isOn: $remindersEnabled)
-                    .font(.headline)
+                    .font(.vitalBody(15, weight: .semibold, relativeTo: .subheadline))
+                    .tint(.vitalPrimary)
                 DatePicker("Uhrzeit", selection: $reminderDate, displayedComponents: .hourAndMinute)
                     .datePickerStyle(.compact)
                 Button("Erinnerung speichern") {
                     Task { await store.updateReminder(enabled: remindersEnabled, date: reminderDate) }
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.vitalAccent)
+                .buttonStyle(VitalPrimaryButtonStyle())
             }
         }
     }
@@ -123,22 +172,44 @@ struct ProfileView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     Text("Premium")
-                        .font(.headline)
+                        .font(.vitalDisplay(20, weight: .semibold, relativeTo: .headline))
+                        .foregroundStyle(.primary)
                     Spacer()
-                    Text(store.isPremium ? "Aktiv" : "Free")
-                        .font(.caption.bold())
+                    Text(store.isPremium ? "Aktiv" : "Gratis")
+                        .font(.vitalLabel(11, weight: .bold))
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
-                        .background((store.isPremium ? Color.green : Color.orange).opacity(0.15), in: Capsule())
+                        .background((store.isPremium ? Color.green : Color.vitalPrimary).opacity(0.14), in: Capsule())
                 }
-                Text(store.isPremium ? "Historische Insights sind fuer dieses Konto freigeschaltet." : "Mehrtaegige Insights, Korrelationen und Verlauf mit Premium.")
-                    .font(.subheadline)
+                Text(store.isPremium ? "Mehr Verlauf und Zusammenhaenge sind fuer dein Konto freigeschaltet." : "Mit Premium siehst du mehr Verlauf und erkennst Muster leichter.")
+                    .font(.vitalBody(14, relativeTo: .subheadline))
                     .foregroundStyle(.secondary)
-                Button(store.isPremium ? "Premium verwalten" : "Premium freischalten") {
+                Button(store.isPremium ? "Abo verwalten" : "Premium freischalten") {
                     store.paywallPresented = true
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.vitalAccent)
+                .buttonStyle(VitalPrimaryButtonStyle())
+            }
+        }
+    }
+
+    private var actionsCard: some View {
+        VitalCard(backgroundColor: .vitalSurfaceLow) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Konto")
+                    .font(.vitalDisplay(20, weight: .semibold, relativeTo: .headline))
+                    .foregroundStyle(.primary)
+
+                Button("Abmelden") {
+                    Task { await store.signOut() }
+                }
+                .buttonStyle(VitalSecondaryButtonStyle())
+
+                Button("Konto und Daten loeschen", role: .destructive) {
+                    showDeleteConfirmation = true
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(Color.vitalWarm)
+                .font(.vitalBody(15, weight: .semibold, relativeTo: .subheadline))
             }
         }
     }
@@ -146,11 +217,13 @@ struct ProfileView: View {
     private func goalRow(_ title: String, value: String, systemImage: String) -> some View {
         HStack {
             Label(title, systemImage: systemImage)
+                .foregroundStyle(.primary)
             Spacer()
             Text(value)
                 .fontWeight(.semibold)
-                .foregroundStyle(Color.vitalAccent)
+                .foregroundStyle(Color.vitalPrimary)
         }
-        .font(.subheadline)
+        .font(.vitalBody(14, relativeTo: .subheadline))
+        .padding(.vertical, 2)
     }
 }

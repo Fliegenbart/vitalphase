@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VitalPhase — Onboarding</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Public+Sans:ital,wght@0,700;0,800;0,900;1,700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed": "#101f15",
+              "tertiary-container": "#96a799",
+              "on-primary-fixed-variant": "#304d36",
+              "tertiary-fixed-dim": "#bacbbc",
+              "primary": "#47654d",
+              "primary-fixed-dim": "#adcfb1",
+              "on-tertiary-fixed-variant": "#3b4a3f",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#adcfb1",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#becca3",
+              "outline-variant": "#c2c8c0",
+              "on-secondary-fixed": "#141f05",
+              "primary-container": "#8aab8e",
+              "secondary": "#566342",
+              "surface-container-highest": "#e3e2df",
+              "tertiary-fixed": "#d6e7d7",
+              "surface-variant": "#e3e2df",
+              "on-tertiary-container": "#2e3d32",
+              "on-primary-fixed": "#04210e",
+              "on-background": "#1b1c1a",
+              "on-secondary-fixed-variant": "#3f4b2c",
+              "outline": "#737972",
+              "on-surface-variant": "#424842",
+              "on-primary": "#ffffff",
+              "on-secondary-container": "#5a6745",
+              "surface-container": "#efeeea",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#1b1c1a",
+              "surface-dim": "#dbdad6",
+              "surface-container-low": "#f4f4f0",
+              "secondary-container": "#d7e5bb",
+              "primary-fixed": "#c9ebcc",
+              "background": "#faf9f5",
+              "surface-bright": "#faf9f5",
+              "surface": "#faf9f5",
+              "surface-container-high": "#e9e8e4",
+              "inverse-on-surface": "#f2f1ed",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "error": "#ba1a1a",
+              "tertiary": "#526256",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#47654d",
+              "secondary-fixed": "#dae8be",
+              "inverse-surface": "#2f312e",
+              "on-primary-container": "#223f29"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface selection:bg-primary-container/30">
+<!-- Top Navigation Suppression (As per mandate: Suppressed on Onboarding) -->
+<main class="min-h-screen flex flex-col px-6 pt-16 pb-12 overflow-x-hidden relative">
+<!-- Background Texture Effect -->
+<div class="fixed inset-0 pointer-events-none opacity-20 mix-blend-multiply" data-alt="Subtle warm natural paper texture background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbR1vjZ1tqdEpeG-cfZ4ntNNU5aLgIA7nOvV302FlBUSBstsfO7fp0JObO3j93zVEyE8w5QXq3afhJDGZwwRhoStKZJTqu50EOQZ63EtxCIKuoF8cz92qEE8ZcqRFzBH_m2Q-MHh5bL6J1j60FgS5VEC1Zcw9jeAUNZL2LLe2hmkAexLN0L4SkmrZsMXUH63f7XVOc5rHMhSov-d9zQsN_D3o2_41-Yn5Ps7IE1jxBQ3niuDbwRn292IP4L5EbxwsCWzSTTc2B6cu9');"></div>
+<!-- Brand Hero Section -->
+<header class="flex flex-col items-center text-center mb-16 space-y-8">
+<div class="space-y-2">
+<span class="text-primary font-headline font-black tracking-widest uppercase text-2xl block">VitalPhase</span>
+<div class="w-12 h-[2px] bg-primary/20 mx-auto rounded-full"></div>
+</div>
+<div class="space-y-4">
+<h1 class="font-headline font-bold text-4xl lg:text-5xl text-on-surface tracking-tight leading-tight">
+                    Grace through every <br class="hidden sm:block"/> transition.
+                </h1>
+<p class="text-secondary font-body text-lg max-w-xs mx-auto opacity-80">
+                    A premium digital sanctuary for your integrative health journey.
+                </p>
+</div>
+</header>
+<!-- Authentication Section -->
+<section class="max-w-md mx-auto w-full mb-16 space-y-6">
+<div class="space-y-4">
+<div class="relative group">
+<label class="sr-only" for="email">Email Address</label>
+<input class="w-full bg-surface-container border-none rounded-xl py-4 px-5 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all duration-300" id="email" placeholder="Email Address" type="email"/>
+</div>
+<!-- Primary CTA: Get Started -->
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary font-semibold py-4 rounded-xl shadow-[0_8px_32px_rgba(71,101,77,0.12)] active:scale-95 transition-all duration-200 flex items-center justify-center space-x-2">
+<span>Get Started</span>
+<span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Divider -->
+<div class="flex items-center space-x-4 px-4">
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+<span class="text-outline text-xs font-label uppercase tracking-widest">or</span>
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+</div>
+<!-- Secondary CTA: Apple Sign In -->
+<button class="w-full bg-surface-container-lowest text-on-surface font-semibold py-4 rounded-xl border border-outline-variant/10 active:scale-95 transition-all duration-200 flex items-center justify-center space-x-3">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 384 512">
+<path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"></path>
+</svg>
+<span>Continue with Apple</span>
+</button>
+</section>
+<!-- Features/Value Props (Asymmetric Bento Grid) -->
+<section class="max-w-2xl mx-auto w-full">
+<h2 class="text-outline text-xs font-label uppercase tracking-widest text-center mb-8">Guided by VitalPhase</h2>
+<div class="grid grid-cols-2 gap-4">
+<!-- Feature 1 -->
+<div class="glass-card p-5 rounded-2xl flex flex-col space-y-4 shadow-sm border border-white/20">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline font-bold text-sm text-on-surface">Daily Wellness Dashboard</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">Your holistic health snapshot at a single glance.</p>
+</div>
+</div>
+<!-- Feature 2: Staggered Height -->
+<div class="glass-card p-5 rounded-2xl flex flex-col space-y-4 shadow-sm border border-white/20 mt-4">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline font-bold text-sm text-on-surface">Integrative Food Log</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">Connecting nutrition directly to your physical vitality.</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="glass-card p-5 rounded-2xl flex flex-col space-y-4 shadow-sm border border-white/20 -mt-4">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline font-bold text-sm text-on-surface">Symptom Tracking</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">Identify patterns and reclaim control of your body.</p>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="glass-card p-5 rounded-2xl flex flex-col space-y-4 shadow-sm border border-white/20">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline font-bold text-sm text-on-surface">Premium Insights</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">Science-backed guidance for your specific journey.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="mt-auto pt-12 text-center">
+<p class="text-outline-variant text-[10px] uppercase tracking-widest px-8 leading-relaxed">
+                By continuing, you agree to our <a class="underline decoration-primary/30 underline-offset-2" href="#">Terms of Sanctuary</a> &amp; <a class="underline decoration-primary/30 underline-offset-2" href="#">Privacy Protocol</a>.
+            </p>
+</footer>
+</main>
+<!-- Navigation Shell Suppression: Prohibited on focused transactional screens like Onboarding -->
+</body></html>

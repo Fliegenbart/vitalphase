@@ -36,6 +36,7 @@ final class VitalPhaseStore {
     var cloudStatusMessage: String?
 
     private let repository: SwiftDataDailyLogRepository
+    private var syncTask: Task<Void, Never>?
 
     init(modelContext: ModelContext) {
         let configuration = AppConfiguration.current
@@ -108,7 +109,8 @@ final class VitalPhaseStore {
     func signInWithApple() async {
         await runTask {
             session = try await authService.signInWithApple()
-            statusMessage = "Apple-Anmeldung erfolgreich."
+            cacheCurrentUserID(session?.userID)
+            statusMessage = "Du bist angemeldet."
             await refreshAfterAuthentication()
         }
     }
@@ -121,7 +123,7 @@ final class VitalPhaseStore {
 
         await runTask {
             try await authService.sendMagicLink(email: authEmail)
-            statusMessage = "Magic Link gesendet. Bitte die E-Mail auf deinem iPhone oeffnen."
+            statusMessage = "Wir haben dir einen Anmeldelink geschickt. Oeffne die E-Mail auf diesem iPhone, um dich anzumelden."
         }
     }
 
@@ -129,18 +131,50 @@ final class VitalPhaseStore {
         await runTask {
             guard let incomingSession = try await authService.handleOpenURL(url) else { return }
             session = incomingSession
-            statusMessage = "Anmeldung abgeschlossen."
+            cacheCurrentUserID(incomingSession.userID)
+            statusMessage = "Du bist angemeldet."
             await refreshAfterAuthentication()
         }
     }
 
     func signOut() async {
+        syncTask?.cancel()
+        syncTask = nil
         await authService.signOut()
+        cacheCurrentUserID(nil)
         session = nil
         snapshot = nil
         entitlement = nil
         cloudStatusMessage = nil
-        statusMessage = "Abgemeldet."
+        statusMessage = "Du bist abgemeldet."
+    }
+
+    func deleteAccount() async {
+        await runTask {
+            guard let session else {
+                throw VitalPhaseError.authFailed
+            }
+
+            if configuration.hasAccountDeletionConfiguration {
+                do {
+                    try await requestRemoteAccountDeletion(userID: session.userID, accessToken: session.accessToken)
+                } catch {
+                    cloudStatusMessage = "Die Loeschung auf dem Server hat nicht geklappt: \(error.localizedDescription)"
+                }
+            }
+
+            syncTask?.cancel()
+            syncTask = nil
+            try repository.deleteAccountData(for: session.userID)
+            await authService.signOut()
+            cacheCurrentUserID(nil)
+            self.session = nil
+            snapshot = nil
+            entitlement = nil
+            profilePhase = .periEarly
+            cloudStatusMessage = nil
+            statusMessage = "Dein Konto und deine lokalen Daten wurden geloescht."
+        }
     }
 
     func reloadSnapshot() async {
@@ -163,7 +197,7 @@ final class VitalPhaseStore {
                 remoteFoodResults = try await foodRepository.searchOpenFoodFacts(query: searchText)
             } catch {
                 remoteFoodResults = []
-                errorMessage = "OpenFoodFacts konnte gerade nicht geladen werden."
+                errorMessage = "Die Online-Suche ist gerade nicht verfuegbar."
             }
         } else {
             localFoodResults = await foodRepository.searchLocalFoods(query: searchText)
@@ -174,7 +208,7 @@ final class VitalPhaseStore {
         do {
             try repository.saveMealEntry(item, servings: servings, mealType: mealType, localDate: currentDate)
             await reloadSnapshot()
-            await syncIfAuthenticated()
+            scheduleSyncIfAuthenticated()
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -184,7 +218,7 @@ final class VitalPhaseStore {
         do {
             try repository.deleteMealEntry(id: entry.id)
             await reloadSnapshot()
-            await syncIfAuthenticated()
+            scheduleSyncIfAuthenticated()
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -200,7 +234,7 @@ final class VitalPhaseStore {
                 timestamp: .now
             )
             await reloadSnapshot()
-            await syncIfAuthenticated()
+            scheduleSyncIfAuthenticated()
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -217,7 +251,7 @@ final class VitalPhaseStore {
                 timestamp: .now
             )
             await reloadSnapshot()
-            await syncIfAuthenticated()
+            scheduleSyncIfAuthenticated()
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -228,7 +262,7 @@ final class VitalPhaseStore {
         do {
             try repository.saveSupplementEntry(key: key, taken: !currentlyTaken, localDate: currentDate)
             await reloadSnapshot()
-            await syncIfAuthenticated()
+            scheduleSyncIfAuthenticated()
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -239,7 +273,7 @@ final class VitalPhaseStore {
             try repository.updateMenopausePhase(phase)
             profilePhase = phase
             await reloadSnapshot()
-            await syncIfAuthenticated()
+            scheduleSyncIfAuthenticated()
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -254,13 +288,13 @@ final class VitalPhaseStore {
             try repository.saveReminderPreference(enabled: enabled, hour: hour, minute: minute)
             if enabled {
                 try await reminderService.scheduleDailyReminder(hour: hour, minute: minute)
-                statusMessage = "Taegliche Erinnerung aktiviert."
+                statusMessage = "Deine Erinnerung ist aktiv."
             } else {
                 await reminderService.cancelReminder()
-                statusMessage = "Erinnerung deaktiviert."
+                statusMessage = "Deine Erinnerung ist aus."
             }
             await reloadSnapshot()
-            await syncIfAuthenticated()
+            scheduleSyncIfAuthenticated()
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -273,8 +307,8 @@ final class VitalPhaseStore {
             try repository.saveEntitlement(entitlement)
             self.entitlement = try repository.entitlement(for: session.userID)
             paywallPresented = false
-            statusMessage = "Premium ist jetzt aktiv."
-            await syncIfAuthenticated()
+            statusMessage = "Premium ist jetzt freigeschaltet."
+            scheduleSyncIfAuthenticated()
         }
     }
 
@@ -284,20 +318,22 @@ final class VitalPhaseStore {
             if let restored = try await subscriptionService.restorePurchases(for: session.userID) {
                 try repository.saveEntitlement(restored)
                 entitlement = restored
-                statusMessage = "Kaeufe wiederhergestellt."
-                await syncIfAuthenticated()
+                statusMessage = "Dein Kauf wurde wiederhergestellt."
+                scheduleSyncIfAuthenticated()
             } else {
-                statusMessage = "Keine aktiven Kaeufe gefunden."
+                statusMessage = "Es gibt gerade nichts wiederherzustellen."
             }
         }
     }
 
     func refreshEntitlement() async {
         guard let session else { return }
-        if let local = try? repository.entitlement(for: session.userID) {
+        if let current = await subscriptionService.currentEntitlement(for: session.userID) {
+            entitlement = current
+        } else if let local = try? repository.entitlement(for: session.userID), configuration.productIDs.isEmpty {
             entitlement = local
         } else {
-            entitlement = await subscriptionService.currentEntitlement(for: session.userID)
+            entitlement = nil
         }
         if let entitlement {
             try? repository.saveEntitlement(entitlement)
@@ -322,14 +358,61 @@ final class VitalPhaseStore {
     }
 
     private func refreshAfterAuthentication() async {
-        await syncIfAuthenticated()
+        cacheCurrentUserID(session?.userID)
         await reloadSnapshot()
         await refreshEntitlement()
-        await syncIfAuthenticated()
+        await syncNowIfAuthenticated()
     }
 
-    private func syncIfAuthenticated() async {
+    private func syncNowIfAuthenticated() async {
         guard let session else { return }
         cloudStatusMessage = await syncService.syncAllIfPossible(userID: session.userID)
+    }
+
+    private func scheduleSyncIfAuthenticated(delayNanoseconds: UInt64 = 1_500_000_000) {
+        guard let session else { return }
+        syncTask?.cancel()
+        syncTask = Task { [weak self, userID = session.userID] in
+            try? await Task.sleep(nanoseconds: delayNanoseconds)
+            guard !Task.isCancelled else { return }
+            await self?.performScheduledSync(userID: userID)
+        }
+    }
+
+    private func performScheduledSync(userID: String) async {
+        guard session?.userID == userID else { return }
+        cloudStatusMessage = await syncService.syncAllIfPossible(userID: userID)
+    }
+
+    private func cacheCurrentUserID(_ userID: String?) {
+        let defaults = UserDefaults.standard
+        if let userID {
+            defaults.set(userID, forKey: "vitalphase.currentUserID")
+        } else {
+            defaults.removeObject(forKey: "vitalphase.currentUserID")
+        }
+    }
+
+    private func requestRemoteAccountDeletion(userID: String, accessToken: String) async throws {
+        guard let deletionURL = configuration.accountDeletionURL else { return }
+
+        var request = URLRequest(url: deletionURL)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.httpBody = try JSONEncoder().encode(AccountDeletionPayload(userID: userID))
+
+        let (_, response) = try await URLSession.shared.data(for: request)
+        guard let httpResponse = response as? HTTPURLResponse, (200...299).contains(httpResponse.statusCode) else {
+            throw VitalPhaseError.authFailed
+        }
+    }
+}
+
+private struct AccountDeletionPayload: Codable {
+    let userID: String
+
+    enum CodingKeys: String, CodingKey {
+        case userID = "user_id"
     }
 }

@@ -3,6 +3,8 @@ import SwiftUI
 struct DashboardView: View {
     @Bindable var store: VitalPhaseStore
 
+    private let quickAddColumns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -15,46 +17,49 @@ struct DashboardView: View {
                     quickAddCard
                     premiumInsightsCard
                 }
-                .padding(16)
+                .padding(20)
             }
-            .background(Color.vitalBackground.ignoresSafeArea())
+            .background(VitalAppBackground().ignoresSafeArea())
             .navigationTitle("Heute")
             .navigationBarTitleDisplayMode(.large)
         }
     }
 
     private var header: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(store.profilePhase.title)
-                    .font(.title3.bold())
-                Text("Kraftvoll durch den Wandel")
-                    .foregroundStyle(.secondary)
-            }
+        HStack(alignment: .top, spacing: 12) {
+            VitalSectionHeader(
+                eyebrow: "Heute",
+                title: store.profilePhase.title,
+                detail: "Alles Wichtige fuer heute."
+            )
+
             Spacer()
+
             Label(store.profilePhase.badge, systemImage: store.profilePhase.icon)
-                .font(.caption.bold())
+                .font(.vitalLabel(11, weight: .bold))
+                .foregroundStyle(Color.vitalPrimary)
                 .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(Color.vitalGold.opacity(0.15), in: Capsule())
+                .padding(.vertical, 9)
+                .background(Color.vitalPrimary.opacity(0.12), in: Capsule())
         }
     }
 
     private var summaryCard: some View {
         VitalCard {
-            HStack(spacing: 18) {
+            HStack(alignment: .center, spacing: 18) {
                 ProgressRing(
                     value: store.totals.calories,
                     maximum: store.targets.calories,
-                    lineWidth: 10,
-                    tint: .vitalGold,
-                    label: "kcal"
+                    lineWidth: 11,
+                    tint: .vitalPrimary,
+                    label: "Kalorien"
                 )
+
                 VStack(spacing: 12) {
-                    NutrientBar(title: "Protein", symbol: "figure.strengthtraining.traditional", value: store.totals.protein, maximum: store.targets.protein, tint: .vitalAccent)
-                    NutrientBar(title: "Carbs", symbol: "leaf", value: store.totals.carbs, maximum: store.targets.carbs, tint: .orange)
-                    NutrientBar(title: "Fett", symbol: "drop", value: store.totals.fat, maximum: store.targets.fat, tint: .red)
-                    NutrientBar(title: "Ballaststoffe", symbol: "tree", value: store.totals.fiber, maximum: store.targets.fiber, tint: .green)
+                    NutrientBar(title: "Protein", symbol: "figure.strengthtraining.traditional", value: store.totals.protein, maximum: store.targets.protein, tint: .vitalPrimary)
+                    NutrientBar(title: "Kohlenhydrate", symbol: "leaf", value: store.totals.carbs, maximum: store.targets.carbs, tint: .vitalSecondary)
+                    NutrientBar(title: "Fett", symbol: "drop", value: store.totals.fat, maximum: store.targets.fat, tint: .vitalWarm)
+                    NutrientBar(title: "Ballaststoffe", symbol: "tree", value: store.totals.fiber, maximum: store.targets.fiber, tint: .vitalPrimaryContainer)
                 }
             }
         }
@@ -73,73 +78,110 @@ struct DashboardView: View {
         let proteinProgress = store.targets.protein == 0 ? 0 : store.totals.protein / store.targets.protein
         let score = Int(min(((calciumProgress + vitaminDProgress + proteinProgress) / 3) * 100, 100).rounded())
 
-        return VitalCard {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Knochengesundheit")
-                    .font(.headline)
+        return VitalCard(backgroundColor: .vitalSurfaceLow) {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Knochengesundheit", systemImage: "bone")
+                    .font(.vitalBody(16, weight: .semibold, relativeTo: .headline))
+                    .foregroundStyle(.primary)
                 Text("\(score)%")
-                    .font(.system(.title, design: .rounded, weight: .bold))
-                    .foregroundStyle(Color.vitalAccent)
+                    .font(.vitalDisplay(32, weight: .bold, relativeTo: .largeTitle))
+                    .foregroundStyle(Color.vitalPrimary)
                 Text("Kalzium \(Int(store.totals.calcium)) mg\nVitamin D \(Int(store.totals.vitaminD)) ug")
-                    .font(.subheadline)
+                    .font(.vitalBody(14, relativeTo: .subheadline))
                     .foregroundStyle(.secondary)
             }
         }
     }
 
     private var phytoCard: some View {
-        VitalCard {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Phyto Tracker")
-                    .font(.headline)
+        VitalCard(backgroundColor: .vitalSurfaceLow) {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Pflanzliche Quellen", systemImage: "sprout")
+                    .font(.vitalBody(16, weight: .semibold, relativeTo: .headline))
+                    .foregroundStyle(.primary)
                 Text("\(Int(store.totals.phytoServings.rounded())) / 3")
-                    .font(.system(.title, design: .rounded, weight: .bold))
-                    .foregroundStyle(Color.vitalSage)
-                Text("Portionen mit Isoflavonen oder Lignanen heute.")
-                    .font(.subheadline)
+                    .font(.vitalDisplay(32, weight: .bold, relativeTo: .largeTitle))
+                    .foregroundStyle(Color.vitalSecondary)
+                Text("So viele pflanzliche Portionen du heute schon hattest.")
+                    .font(.vitalBody(14, relativeTo: .subheadline))
                     .foregroundStyle(.secondary)
             }
         }
     }
 
     private var phaseTipCard: some View {
-        VitalCard {
+        VitalCard(backgroundColor: Color.vitalPrimary.opacity(0.06)) {
             VStack(alignment: .leading, spacing: 8) {
-                Label(store.profilePhase.title, systemImage: store.profilePhase.icon)
-                    .font(.headline)
-                    .foregroundStyle(Color.vitalAccent)
+                HStack {
+                    Label(store.profilePhase.title, systemImage: store.profilePhase.icon)
+                        .font(.vitalBody(16, weight: .semibold, relativeTo: .headline))
+                        .foregroundStyle(Color.vitalPrimary)
+                    Spacer()
+                    Text("Tipp fuer heute")
+                        .font(.vitalLabel(11, weight: .bold))
+                        .kerning(1.2)
+                        .foregroundStyle(.secondary)
+                        .textCase(.uppercase)
+                }
                 Text(store.profilePhase.summary)
-                    .font(.subheadline)
+                    .font(.vitalBody(14, relativeTo: .subheadline))
                     .foregroundStyle(.secondary)
             }
         }
-        .background(Color.orange.opacity(0.06), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 
     private var mealsOverview: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Mahlzeiten")
-                .font(.headline)
+        VStack(alignment: .leading, spacing: 12) {
+            VitalSectionHeader(
+                eyebrow: "Mahlzeiten",
+                title: "Deine Mahlzeiten",
+                detail: "Tippe auf eine Mahlzeit, um sie im Essensbereich zu oeffnen."
+            )
+
             ForEach(MealType.allCases) { meal in
                 let entries = store.mealsByType[meal, default: []]
                 Button {
-                    store.selectedMeal = meal
-                    store.selectedTab = .food
+                    withAnimation(.snappy(duration: 0.25)) {
+                        store.selectedMeal = meal
+                        store.selectedTab = .food
+                    }
                 } label: {
-                    HStack {
-                        Label(meal.title, systemImage: meal.symbol)
-                            .foregroundStyle(.primary)
+                    HStack(alignment: .top, spacing: 14) {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(Color.vitalPrimary.opacity(0.12))
+                            Image(systemName: meal.symbol)
+                                .font(.vitalBody(20, weight: .semibold, relativeTo: .title3))
+                                .foregroundStyle(Color.vitalPrimary)
+                        }
+                        .frame(width: 48, height: 48)
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(meal.title)
+                                .font(.vitalBody(16, weight: .semibold, relativeTo: .headline))
+                                .foregroundStyle(.primary)
+                            Text(meal.timeHint)
+                                .font(.vitalLabel(12, relativeTo: .caption))
+                                .foregroundStyle(.secondary)
+                        }
+
                         Spacer()
-                        VStack(alignment: .trailing) {
+
+                        VStack(alignment: .trailing, spacing: 4) {
                             Text("\(Int(entries.reduce(0) { $0 + $1.calories * $1.servings }.rounded())) kcal")
-                                .font(.subheadline.bold())
+                                .font(.vitalBody(16, weight: .semibold, relativeTo: .headline))
+                                .foregroundStyle(Color.vitalPrimary)
                             Text("\(entries.count) Eintraege")
-                                .font(.caption)
+                                .font(.vitalLabel(12, relativeTo: .caption))
                                 .foregroundStyle(.secondary)
                         }
                     }
-                    .padding()
-                    .background(Color.white.opacity(0.9), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .padding(16)
+                    .background(Color.vitalSurfaceLow, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .stroke(Color.black.opacity(0.03), lineWidth: 1)
+                    )
                 }
                 .buttonStyle(.plain)
             }
@@ -149,24 +191,41 @@ struct DashboardView: View {
     private var quickAddCard: some View {
         VitalCard {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Kalzium-reich hinzufuegen")
-                    .font(.headline)
-                LazyVGrid(columns: [.init(.flexible()), .init(.flexible())], spacing: 10) {
+                HStack {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Schnell eintragen")
+                            .font(.vitalDisplay(20, weight: .semibold, relativeTo: .headline))
+                            .foregroundStyle(.primary)
+                        Text("Beliebte Lebensmittel fuer heute.")
+                            .font(.vitalLabel(12, relativeTo: .caption))
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "sparkles")
+                        .foregroundStyle(Color.vitalPrimary)
+                }
+
+                LazyVGrid(columns: quickAddColumns, spacing: 12) {
                     ForEach(store.quickAddFoods, id: \.id) { food in
                         Button {
                             Task { await store.addFood(food, servings: 1, mealType: .snacks) }
                         } label: {
-                            VStack(alignment: .leading, spacing: 6) {
+                            VStack(alignment: .leading, spacing: 8) {
                                 Label(food.name.components(separatedBy: "(").first ?? food.name, systemImage: food.symbol)
-                                    .font(.subheadline.weight(.semibold))
+                                    .font(.vitalBody(15, weight: .semibold, relativeTo: .subheadline))
                                     .foregroundStyle(.primary)
+                                    .lineLimit(2)
                                 Text("\(Int(food.calcium)) mg Kalzium")
-                                    .font(.caption)
+                                    .font(.vitalLabel(12, relativeTo: .caption))
                                     .foregroundStyle(.secondary)
                             }
-                            .padding()
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color.vitalGold.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .padding(14)
+                            .frame(maxWidth: .infinity, minHeight: 96, alignment: .leading)
+                            .background(Color.vitalSurfaceLow, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .stroke(Color.black.opacity(0.03), lineWidth: 1)
+                            )
                         }
                         .buttonStyle(.plain)
                     }
@@ -176,15 +235,16 @@ struct DashboardView: View {
     }
 
     private var premiumInsightsCard: some View {
-        VitalCard {
+        VitalCard(backgroundColor: .vitalSurfaceLow) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text("Insights")
-                        .font(.headline)
+                    Text("Mehr sehen")
+                        .font(.vitalDisplay(20, weight: .semibold, relativeTo: .headline))
+                        .foregroundStyle(.primary)
                     Spacer()
                     if store.isPremium {
-                        Text("Premium aktiv")
-                            .font(.caption.bold())
+                        Text("Mehr Details freigeschaltet")
+                            .font(.vitalLabel(11, weight: .bold))
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
                             .background(Color.green.opacity(0.14), in: Capsule())
@@ -192,18 +252,18 @@ struct DashboardView: View {
                 }
 
                 if store.isPremium {
-                    Text("Historische Trends und Korrelationen werden in V1 hier eingeblendet, sobald mehrere Tage Daten vorliegen.")
-                        .font(.subheadline)
+                    Text("Sobald du genug Tage gespeichert hast, zeigen wir dir hier mehr Muster.")
+                        .font(.vitalBody(14, relativeTo: .subheadline))
                         .foregroundStyle(.secondary)
                 } else {
-                    Text("Verlauf, Symptom-Korrelationen und tiefere Naehrstoff-Trends sind Teil von Premium.")
-                        .font(.subheadline)
+                    Text("Mit Premium siehst du Verlauf und Zusammenhaenge ueber mehrere Tage.")
+                        .font(.vitalBody(14, relativeTo: .subheadline))
                         .foregroundStyle(.secondary)
+
                     Button("Premium ansehen") {
                         store.paywallPresented = true
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.vitalAccent)
+                    .buttonStyle(VitalPrimaryButtonStyle())
                 }
             }
         }

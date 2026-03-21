@@ -43,6 +43,11 @@
 	<string></string>
 	<key>YEARLY_PRODUCT_ID</key>
 	<string></string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Inter.ttf</string>
+		<string>PublicSans.ttf</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

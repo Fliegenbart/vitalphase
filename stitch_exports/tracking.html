@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VitalPhase - Symptom Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed-variant": "#3b4a3f",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#bacbbc",
+            "surface-container-highest": "#e3e2df",
+            "on-secondary-fixed-variant": "#3f4b2c",
+            "on-error-container": "#93000a",
+            "on-background": "#1b1c1a",
+            "outline-variant": "#c2c8c0",
+            "tertiary-fixed": "#d6e7d7",
+            "on-primary-fixed": "#04210e",
+            "on-primary-container": "#223f29",
+            "primary-fixed": "#c9ebcc",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#304d36",
+            "surface-dim": "#dbdad6",
+            "on-secondary-fixed": "#141f05",
+            "tertiary": "#526256",
+            "outline": "#737972",
+            "primary-container": "#8aab8e",
+            "on-tertiary-container": "#2e3d32",
+            "on-secondary": "#ffffff",
+            "surface-tint": "#47654d",
+            "secondary-fixed": "#dae8be",
+            "secondary-container": "#d7e5bb",
+            "inverse-primary": "#adcfb1",
+            "background": "#faf9f5",
+            "error-container": "#ffdad6",
+            "on-surface-variant": "#424842",
+            "surface-container-low": "#f4f4f0",
+            "surface-container-high": "#e9e8e4",
+            "on-tertiary-fixed": "#101f15",
+            "primary-fixed-dim": "#adcfb1",
+            "secondary-fixed-dim": "#becca3",
+            "surface-container": "#efeeea",
+            "surface-variant": "#e3e2df",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#faf9f5",
+            "primary": "#47654d",
+            "on-surface": "#1b1c1a",
+            "surface-bright": "#faf9f5",
+            "inverse-surface": "#2f312e",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#5a6745",
+            "tertiary-container": "#96a799",
+            "secondary": "#566342",
+            "inverse-on-surface": "#f2f1ed"
+          },
+          fontFamily: {
+            "headline": ["Public Sans"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    input[type='range'] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type='range']::-webkit-slider-runnable-track {
+      background: #e3e2df;
+      height: 6px;
+      border-radius: 3px;
+    }
+    input[type='range']::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #47654d;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#faf9f5]/70 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(27,28,26,0.04)] flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Portrait of a sophisticated middle-aged woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVpkp7GwsJ5M04cp7p62YoYOiwIDUhwoDcP3HdTyW1r7OixQFnbJouKCxlIumhsl3DSox5VjnOH19-lGQejItg_bVfXfmygzQtQeLMjpYsfQurhL13aGgoNY-b8SXATNVYsdhXJvmc_W5H_HECEO6bp5sTGzt6WFlV7tW0rcH0LoWRtFSxI9jZBu4eU5cXbXUUWUdoMpPNzw0jAXiB8KWv3IExdXSNaLsk4okrrqlu1kZqIE2xcpgFRAhzHNFV1c6adu3mYps1GMec"/>
+</div>
+<h1 class="text-[#47654d] font-headline font-extrabold text-2xl tracking-tighter">VitalPhase</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#47654d] hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto space-y-10">
+<!-- Header Section -->
+<header>
+<h2 class="font-headline font-bold text-3xl text-on-surface tracking-tight">Track Your Balance</h2>
+<p class="font-body text-secondary mt-1 text-sm tracking-wide">Tuesday, October 24</p>
+</header>
+<!-- Hot Flash Quick Log -->
+<section class="space-y-4">
+<h3 class="font-headline font-semibold text-lg text-primary">Hot Flash Quick Log</h3>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<button class="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-highest transition-colors space-y-2 group active:scale-95">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary" data-icon="waves">waves</span>
+<span class="text-xs font-semibold uppercase tracking-widest text-secondary">Mild</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-container-low border border-primary/20 hover:bg-surface-container-highest transition-colors space-y-2 group active:scale-95">
+<span class="material-symbols-outlined text-primary" data-icon="thermostat">thermostat</span>
+<span class="text-xs font-semibold uppercase tracking-widest text-primary">Moderate</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-highest transition-colors space-y-2 group active:scale-95">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary" data-icon="bolt">bolt</span>
+<span class="text-xs font-semibold uppercase tracking-widest text-secondary">Severe</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-highest transition-colors space-y-2 group active:scale-95">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary" data-icon="local_fire_department">local_fire_department</span>
+<span class="text-xs font-semibold uppercase tracking-widest text-secondary">Intense</span>
+</button>
+</div>
+</section>
+<!-- Wellbeing Sliders (Asymmetric Bento-ish Layout) -->
+<section class="space-y-6">
+<h3 class="font-headline font-semibold text-lg text-primary">Wellbeing Pulse</h3>
+<div class="space-y-4">
+<!-- Slider Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0_8px_32px_0_rgba(27,28,26,0.02)] space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-semibold text-on-surface">Sleep Quality</label>
+<span class="text-xs font-medium text-secondary">Restorative</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="70"/>
+<div class="flex justify-between text-[10px] text-outline-variant font-bold uppercase tracking-tighter">
+<span>Restless</span>
+<span>Deep</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Slider Card 2 -->
+<div class="bg-surface-container-low p-6 rounded-2xl space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-semibold text-on-surface">Night Sweats</label>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="opacity">opacity</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="30"/>
+<div class="flex justify-between text-[10px] text-outline-variant font-bold uppercase">
+<span>None</span>
+<span>High</span>
+</div>
+</div>
+<!-- Slider Card 3 -->
+<div class="bg-surface-container-low p-6 rounded-2xl space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-semibold text-on-surface">Brain Fog</label>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="psychology">psychology</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="45"/>
+<div class="flex justify-between text-[10px] text-outline-variant font-bold uppercase">
+<span>Clear</span>
+<span>Dense</span>
+</div>
+</div>
+</div>
+<!-- Slider Card 4 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0_8px_32px_0_rgba(27,28,26,0.02)] space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-semibold text-on-surface">Mood Balance</label>
+<span class="text-xs font-medium text-secondary">Peaceful</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="82"/>
+<div class="flex justify-between text-[10px] text-outline-variant font-bold uppercase tracking-tighter">
+<span>Irritable</span>
+<span>Serene</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Supplement Checklist -->
+<section class="space-y-4">
+<h3 class="font-headline font-semibold text-lg text-primary">Daily Rituals</h3>
+<div class="flex flex-wrap gap-3">
+<label class="flex items-center gap-3 px-5 py-3 rounded-full bg-surface-container-highest cursor-pointer hover:bg-primary-container/20 transition-all group border border-transparent has-[:checked]:bg-primary-container has-[:checked]:text-white">
+<input checked="" class="hidden" type="checkbox"/>
+<span class="material-symbols-outlined text-xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-medium">Magnesium</span>
+</label>
+<label class="flex items-center gap-3 px-5 py-3 rounded-full bg-surface-container-low cursor-pointer hover:bg-primary-container/20 transition-all group border border-outline-variant/10 has-[:checked]:bg-primary-container has-[:checked]:text-white">
+<input class="hidden" type="checkbox"/>
+<span class="material-symbols-outlined text-xl text-outline-variant group-hover:text-primary transition-colors" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<span class="text-sm font-medium">Vitamin D</span>
+</label>
+<label class="flex items-center gap-3 px-5 py-3 rounded-full bg-surface-container-low cursor-pointer hover:bg-primary-container/20 transition-all group border border-outline-variant/10 has-[:checked]:bg-primary-container has-[:checked]:text-white">
+<input class="hidden" type="checkbox"/>
+<span class="material-symbols-outlined text-xl text-outline-variant group-hover:text-primary transition-colors" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<span class="text-sm font-medium">Omega-3</span>
+</label>
+</div>
+</section>
+<!-- Daily Insight -->
+<section>
+<div class="p-6 rounded-3xl bg-secondary-container/30 border border-secondary-container/10 flex gap-4 items-start">
+<div class="p-2 bg-secondary-container rounded-xl">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="lightbulb">lightbulb</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-on-secondary-container mb-1">Daily Insight</h4>
+<p class="text-sm text-on-secondary-container/80 leading-relaxed">Hydration helps with focus today. Try adding a slice of lemon to your water for a gentle vitamin C boost.</p>
+</div>
+</div>
+</section>
+<!-- Spacer for Bottom Nav -->
+<div class="h-10"></div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-4 bg-[#faf9f5]/70 backdrop-blur-xl rounded-t-[32px] shadow-[0_-8px_32px_0_rgba(27,28,26,0.04)] z-50">
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-[#47654d] to-[#8aab8e] text-white rounded-[20px] px-5 py-2 active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#566342] px-5 py-2 hover:bg-[#efeeea] rounded-[20px] transition-colors active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">Nutrition</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#566342] px-5 py-2 hover:bg-[#efeeea] rounded-[20px] transition-colors active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#566342] px-5 py-2 hover:bg-[#efeeea] rounded-[20px] transition-colors active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

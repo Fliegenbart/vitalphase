@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#e9e8e4",
+              "on-tertiary-fixed": "#101f15",
+              "tertiary-fixed": "#d6e7d7",
+              "inverse-primary": "#adcfb1",
+              "secondary-fixed-dim": "#becca3",
+              "on-surface": "#1b1c1a",
+              "primary": "#47654d",
+              "on-primary-container": "#223f29",
+              "outline-variant": "#c2c8c0",
+              "secondary": "#566342",
+              "on-secondary-fixed": "#141f05",
+              "surface-container-low": "#f4f4f0",
+              "on-primary-fixed": "#04210e",
+              "on-tertiary-fixed-variant": "#3b4a3f",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed-variant": "#304d36",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#bacbbc",
+              "surface-dim": "#dbdad6",
+              "on-secondary-fixed-variant": "#3f4b2c",
+              "secondary-container": "#d7e5bb",
+              "error": "#ba1a1a",
+              "surface-tint": "#47654d",
+              "on-error-container": "#93000a",
+              "on-background": "#1b1c1a",
+              "inverse-surface": "#2f312e",
+              "tertiary-container": "#96a799",
+              "surface-variant": "#e3e2df",
+              "on-secondary": "#ffffff",
+              "primary-fixed": "#c9ebcc",
+              "on-tertiary-container": "#2e3d32",
+              "tertiary": "#526256",
+              "surface": "#faf9f5",
+              "surface-container": "#efeeea",
+              "surface-container-highest": "#e3e2df",
+              "primary-container": "#8aab8e",
+              "background": "#faf9f5",
+              "outline": "#737972",
+              "on-secondary-container": "#5a6745",
+              "on-surface-variant": "#424842",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "secondary-fixed": "#dae8be",
+              "on-primary": "#ffffff",
+              "inverse-on-surface": "#f2f1ed",
+              "surface-bright": "#faf9f5",
+              "primary-fixed-dim": "#adcfb1"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .premium-gradient {
+            background: linear-gradient(135deg, #47654d 0%, #8aab8e 100%);
+        }
+        .glass-panel {
+            background: rgba(250, 249, 245, 0.7);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased min-h-screen pb-12">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-[#faf9f5]/70 backdrop-blur-xl z-50 shadow-[0_8px_32px_0_rgba(27,28,26,0.04)]">
+<div class="flex items-center justify-between px-6 h-16 w-full max-w-screen-xl mx-auto">
+<button class="text-[#47654d] hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<h1 class="font-['Public_Sans'] font-semibold tracking-tight text-lg text-[#47654d]">Sanctuary Premium</h1>
+<div class="w-6"></div> <!-- Spacer for centering -->
+</div>
+<div class="h-[1px] w-full bg-gradient-to-b from-stone-100/20 to-transparent"></div>
+</header>
+<main class="pt-24 px-6 max-w-lg mx-auto">
+<!-- Hero Section -->
+<section class="mb-12 text-center">
+<div class="relative w-full aspect-[16/10] rounded-3xl overflow-hidden mb-8 shadow-sm">
+<div class="absolute inset-0 premium-gradient opacity-10"></div>
+<img alt="Woman meditating in a serene forest environment" class="w-full h-full object-cover mix-blend-multiply grayscale-[20%] opacity-90" data-alt="Serene person meditating in soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDseD4GC_pLyZh0QBxCCn1-MqCzij1Y6Ak1wmyPEtPAXSzo2b6VYYX7jYk8OKHffLGB-XVaM_A-AnwOG3anFOlp7fuK-jNh4lKvXU2HCWBPloxxaMMTq5YrOw2gy20UCMRdkbSQyK5010316Z1v_33DQcgaVW5aH1bJzOEdlOmou7GBxiPnnweTURoFd_bKHOT9YSOBZ8xpny2SYVkvgldanyzc5uQZyIvEYDuQSwMzw2M6LLOyJr_N7-bTiJ15J2fGkDaZ4jDJ-pxG"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-0 right-0 px-6">
+<span class="text-xs font-bold tracking-[0.2em] text-primary uppercase mb-2 block">Elevate Your Journey</span>
+<h2 class="font-headline font-extrabold text-3xl tracking-tight leading-tight text-on-surface">Unlock Your Full Potential</h2>
+</div>
+</div>
+<p class="text-on-surface-variant leading-relaxed px-4">
+                Deepen your understanding of your body’s rhythm with editorial insights and clinical-grade correlations.
+            </p>
+</section>
+<!-- Feature List: Bento Style -->
+<section class="grid grid-cols-1 gap-4 mb-12">
+<div class="bg-surface-container-low rounded-[2rem] p-6 flex items-start gap-4">
+<div class="bg-primary-container/20 p-3 rounded-2xl text-primary">
+<span class="material-symbols-outlined" data-icon="timeline">timeline</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg mb-1">Historical Trends</h3>
+<p class="text-body-md text-on-surface-variant leading-snug">Visualise your wellness journey across months and years with high-fidelity charts.</p>
+</div>
+</div>
+<div class="bg-surface-container rounded-[2rem] p-6 flex items-start gap-4">
+<div class="bg-secondary-container/30 p-3 rounded-2xl text-secondary">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg mb-1">Symptom Correlations</h3>
+<p class="text-body-md text-on-surface-variant leading-snug">Discover hidden patterns between your lifestyle choices and physical well-being.</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-[2rem] p-6 flex items-start gap-4">
+<div class="bg-tertiary-container/20 p-3 rounded-2xl text-tertiary">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg mb-1">Nutrient Insights</h3>
+<p class="text-body-md text-on-surface-variant leading-snug">Granular breakdown of micronutrients to optimize your daily vitality.</p>
+</div>
+</div>
+</section>
+<!-- Subscription Cards -->
+<section class="space-y-4 mb-8">
+<!-- Yearly Plan -->
+<button class="w-full text-left relative group">
+<div class="absolute -top-3 right-6 bg-primary text-on-primary text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full z-10 shadow-sm">
+                    Best Value
+                </div>
+<div class="bg-surface-container-lowest border-2 border-primary/20 rounded-[2rem] p-6 flex justify-between items-center transition-all group-active:scale-[0.98] shadow-[0_8px_32px_0_rgba(27,28,26,0.04)]">
+<div>
+<span class="font-headline font-bold text-xl block">Yearly Access</span>
+<span class="text-on-surface-variant text-sm">$4.99 / month, billed annually</span>
+</div>
+<div class="text-right">
+<span class="font-headline font-extrabold text-2xl text-primary block">$59.99</span>
+<span class="text-[10px] text-on-surface-variant font-medium">SAVE 50%</span>
+</div>
+</div>
+</button>
+<!-- Monthly Plan -->
+<button class="w-full text-left group">
+<div class="bg-surface-container rounded-[2rem] p-6 flex justify-between items-center transition-all group-active:scale-[0.98]">
+<div>
+<span class="font-headline font-bold text-xl block">Monthly Plan</span>
+<span class="text-on-surface-variant text-sm">Flexible, cancel anytime</span>
+</div>
+<div class="text-right">
+<span class="font-headline font-extrabold text-2xl text-on-surface block">$9.99</span>
+<span class="text-[10px] text-on-surface-variant font-medium">PER MONTH</span>
+</div>
+</div>
+</button>
+</section>
+<!-- Main CTA -->
+<button class="w-full h-16 premium-gradient text-on-primary rounded-full font-headline font-bold text-lg shadow-[0_8px_32px_0_rgba(71,101,77,0.15)] active:scale-95 transition-transform mb-6">
+            Start Your Free Trial
+        </button>
+<!-- Footer Links & Reassurance -->
+<footer class="text-center px-4 space-y-6">
+<p class="text-sm text-on-surface-variant italic leading-relaxed">
+                "Investing in your health is the most profound act of self-care. We're here to guide every breath."
+            </p>
+<div class="flex justify-center gap-8">
+<a class="text-primary font-bold text-xs tracking-wider uppercase" href="#">Restore Purchases</a>
+<a class="text-on-surface-variant text-xs tracking-wider uppercase" href="#">Terms of Service</a>
+</div>
+<p class="text-[10px] text-on-surface-variant/60 uppercase tracking-[0.1em] pb-12">
+                Secure payment via Apple App Store. No commitment required.
+            </p>
+</footer>
+</main>
+<!-- BottomNavBar (Suppressed for transactional screen focus as per guidelines) -->
+</body></html>

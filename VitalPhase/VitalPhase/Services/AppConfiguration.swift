@@ -4,6 +4,7 @@ struct AppConfiguration {
     let supabaseURL: URL?
     let supabaseAnonKey: String
     let supabaseRedirectURL: URL?
+    let accountDeletionURL: URL?
     let monthlyProductID: String
     let yearlyProductID: String
 
@@ -14,6 +15,10 @@ struct AppConfiguration {
         },
         supabaseAnonKey: Bundle.main.object(forInfoDictionaryKey: "SUPABASE_ANON_KEY") as? String ?? "",
         supabaseRedirectURL: Bundle.main.object(forInfoDictionaryKey: "SUPABASE_REDIRECT_URL").flatMap { value in
+            guard let string = value as? String, !string.isEmpty else { return nil }
+            return URL(string: string)
+        },
+        accountDeletionURL: Bundle.main.object(forInfoDictionaryKey: "ACCOUNT_DELETION_URL").flatMap { value in
             guard let string = value as? String, !string.isEmpty else { return nil }
             return URL(string: string)
         },
@@ -31,5 +36,9 @@ struct AppConfiguration {
 
     var hasSupabaseAuthConfiguration: Bool {
         hasSupabaseCredentials && supabaseRedirectURL != nil
+    }
+
+    var hasAccountDeletionConfiguration: Bool {
+        accountDeletionURL != nil
     }
 }

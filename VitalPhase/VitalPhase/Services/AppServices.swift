@@ -18,10 +18,10 @@ enum VitalPhaseError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .configurationMissing(let detail): detail
-        case .notificationDenied: "Benachrichtigungen sind fuer VitalPhase nicht erlaubt."
-        case .purchaseUnavailable: "Das Abo ist noch nicht mit App Store Connect verbunden."
+        case .notificationDenied: "Bitte erlaube Benachrichtigungen in den iPhone-Einstellungen."
+        case .purchaseUnavailable: "Der Kauf ist gerade nicht verfuegbar."
         case .authFailed: "Die Anmeldung konnte nicht abgeschlossen werden."
-        case .authCancelled: "Die Apple-Anmeldung wurde abgebrochen."
+        case .authCancelled: "Die Anmeldung wurde abgebrochen."
         case .authMessage(let message): message
         }
     }
@@ -63,8 +63,8 @@ struct PremiumProduct: Identifiable, Hashable {
     let detail: String
 
     static let placeholderProducts: [PremiumProduct] = [
-        PremiumProduct(id: "vitalphase.premium.monthly", title: "Premium Monat", price: "4,99 EUR", detail: "Monatlich kuendbar"),
-        PremiumProduct(id: "vitalphase.premium.yearly", title: "Premium Jahr", price: "59,99 EUR", detail: "Bester Preis fuer Insights")
+        PremiumProduct(id: "vitalphase.premium.monthly", title: "Monatlich", price: "4,99 EUR", detail: "Jederzeit kuendbar"),
+        PremiumProduct(id: "vitalphase.premium.yearly", title: "Jaehrlich", price: "59,99 EUR", detail: "Guenstiger pro Monat")
     ]
 }
 
@@ -73,6 +73,7 @@ final class SupabaseAuthService: NSObject, AuthService {
     private let configuration: AppConfiguration
     private let urlSession: URLSession
     private let sessionStore = KeychainSessionStore()
+    private let magicLinkStateStore = KeychainValueStore(service: "com.vitalphase.auth", account: "magic-link-state")
     private let decoder = JSONDecoder()
     private var appleContinuation: CheckedContinuation<AppleAuthorizationResult, Error>?
     private var activeAppleNonce: String?
@@ -98,8 +99,10 @@ final class SupabaseAuthService: NSObject, AuthService {
     }
 
     func sendMagicLink(email: String) async throws {
+        let state = NonceGenerator.random(length: 24)
+        try magicLinkStateStore.save(state)
         let requestURL = try authEndpoint(path: "otp")
-        let redirectURL = try redirectURL()
+        let redirectURL = try redirectURL(withState: state)
         let request = try makeJSONRequest(
             url: requestURL,
             method: "POST",
@@ -138,9 +141,15 @@ final class SupabaseAuthService: NSObject, AuthService {
             throw VitalPhaseError.authMessage(message.removingPercentEncoding ?? message)
         }
 
+        guard let expectedState = try? magicLinkStateStore.load(),
+              let receivedState = parameters["state"],
+              expectedState == receivedState else {
+            throw VitalPhaseError.authMessage("Der Anmeldelink konnte nicht geprueft werden.")
+        }
+
         guard let accessToken = parameters["access_token"],
               let refreshToken = parameters["refresh_token"] else {
-            throw VitalPhaseError.authMessage("Der Magic Link enthaelt keine gueltige Session.")
+            throw VitalPhaseError.authMessage("Der Anmeldelink enthaelt keine gueltige Anmeldung.")
         }
 
         let expiresAt = parameters["expires_at"].flatMap(Int.init)
@@ -152,6 +161,7 @@ final class SupabaseAuthService: NSObject, AuthService {
             expiresAtEpoch: expiresAt
         )
         try sessionStore.save(session)
+        magicLinkStateStore.clear()
         return session
     }
 
@@ -169,6 +179,7 @@ final class SupabaseAuthService: NSObject, AuthService {
             }
         }
         sessionStore.clear()
+        magicLinkStateStore.clear()
     }
 
     private func performAppleAuthorization() async throws -> AppleAuthorizationResult {
@@ -317,14 +328,14 @@ final class SupabaseAuthService: NSObject, AuthService {
     private func validateAuthConfiguration() throws {
         guard configuration.hasSupabaseAuthConfiguration else {
             throw VitalPhaseError.configurationMissing(
-                "Supabase Auth ist noch nicht komplett konfiguriert. Trage SUPABASE_URL, SUPABASE_ANON_KEY und SUPABASE_REDIRECT_URL in die Info.plist ein."
+                "Die Anmeldung ist noch nicht eingerichtet."
             )
         }
     }
 
     private func authEndpoint(path: String, queryItems: [URLQueryItem] = []) throws -> URL {
         guard let baseURL = configuration.supabaseURL else {
-            throw VitalPhaseError.configurationMissing("SUPABASE_URL fehlt in der Info.plist.")
+            throw VitalPhaseError.configurationMissing("Die Verbindungsdaten fehlen.")
         }
 
         var components = URLComponents(url: baseURL.appending(path: "auth/v1/\(path)"), resolvingAgainstBaseURL: false)
@@ -333,16 +344,24 @@ final class SupabaseAuthService: NSObject, AuthService {
         }
 
         guard let url = components?.url else {
-            throw VitalPhaseError.configurationMissing("Die Supabase Auth URL konnte nicht gebaut werden.")
+            throw VitalPhaseError.configurationMissing("Die Anmeldung ist gerade nicht verfuegbar.")
         }
         return url
     }
 
-    private func redirectURL() throws -> URL {
+    private func redirectURL(withState state: String? = nil) throws -> URL {
         guard let redirectURL = configuration.supabaseRedirectURL else {
-            throw VitalPhaseError.configurationMissing("SUPABASE_REDIRECT_URL fehlt in der Info.plist.")
+            throw VitalPhaseError.configurationMissing("Der Anmeldelink ist noch nicht eingerichtet.")
         }
-        return redirectURL
+
+        guard let state, var components = URLComponents(url: redirectURL, resolvingAgainstBaseURL: false) else {
+            return redirectURL
+        }
+
+        var items = components.queryItems ?? []
+        items.append(URLQueryItem(name: "state", value: state))
+        components.queryItems = items
+        return components.url ?? redirectURL
     }
 
     private func matchesRedirect(_ url: URL) -> Bool {
@@ -412,9 +431,9 @@ final class SupabaseAuthService: NSObject, AuthService {
         guard (200..<300).contains(httpResponse.statusCode) else {
             if let apiError = try? decoder.decode(SupabaseErrorResponse.self, from: data) {
                 let message = apiError.errorDescription ?? apiError.message ?? apiError.msg ?? apiError.error
-                throw VitalPhaseError.authMessage(message ?? "Supabase Auth hat die Anfrage abgelehnt.")
+                throw VitalPhaseError.authMessage(message ?? "Der Anmeldedienst hat die Anfrage abgelehnt.")
             }
-            throw VitalPhaseError.authMessage("Supabase Auth antwortete mit Status \(httpResponse.statusCode).")
+            throw VitalPhaseError.authMessage("Der Anmeldedienst antwortete mit Status \(httpResponse.statusCode).")
         }
 
         return data
@@ -537,7 +556,6 @@ final class StoreKitSubscriptionService: SubscriptionService {
                 status: .active,
                 expiresAt: transaction.expirationDate
             )
-            savePreviewEntitlement(entitlement)
             return entitlement
         case .userCancelled, .pending:
             throw VitalPhaseError.purchaseUnavailable
@@ -561,14 +579,31 @@ final class StoreKitSubscriptionService: SubscriptionService {
                 status: .active,
                 expiresAt: transaction.expirationDate
             )
-            savePreviewEntitlement(entitlement)
             return entitlement
         }
         return nil
     }
 
     func currentEntitlement(for userID: String) async -> SubscriptionEntitlementEntity? {
-        loadPreviewEntitlement(for: userID)
+        if configuration.productIDs.isEmpty {
+            return loadPreviewEntitlement(for: userID)
+        }
+
+        for await result in Transaction.currentEntitlements {
+            guard let transaction = try? checkVerified(result),
+                  configuration.productIDs.contains(transaction.productID) else {
+                continue
+            }
+
+            return SubscriptionEntitlementEntity(
+                userID: userID,
+                productID: transaction.productID,
+                status: transaction.revocationDate == nil ? .active : .expired,
+                expiresAt: transaction.expirationDate
+            )
+        }
+
+        return nil
     }
 
     private func savePreviewEntitlement(_ entitlement: SubscriptionEntitlementEntity) {
@@ -614,8 +649,8 @@ struct LocalReminderService: ReminderService {
         guard granted else { throw VitalPhaseError.notificationDenied }
 
         let content = UNMutableNotificationContent()
-        content.title = "VitalPhase Erinnerung"
-        content.body = "Zeit fuer deinen kurzen Check-in: Essen, Symptome und Wohlbefinden."
+        content.title = "Dein Check-in"
+        content.body = "Zeit fuer deinen kurzen Check-in. Ein paar Sekunden reichen."
         content.sound = .default
 
         var components = DateComponents()
@@ -661,18 +696,18 @@ final class SupabaseSyncService: SyncService {
 
     func syncAllIfPossible(userID: String) async -> String {
         guard configuration.hasSupabaseCredentials else {
-            return "Lokaler Modus aktiv. Fuege SUPABASE_URL und SUPABASE_ANON_KEY hinzu, um Cloud-Sync zu aktivieren."
+            return "Der Datenabgleich ist noch nicht eingerichtet."
         }
 
         guard let session = sessionProvider(), session.userID == userID else {
-            return "Cloud-Sync wartet auf eine aktive Supabase-Session."
+            return "Melde dich an, damit deine Daten auf allen Geraeten aktuell bleiben."
         }
 
         do {
             try await sync(session: session)
-            return "Mit Supabase synchronisiert."
+            return "Deine Daten wurden abgeglichen."
         } catch {
-            return "Supabase-Sync fehlgeschlagen: \(error.localizedDescription)"
+            return "Deine Daten konnten gerade nicht abgeglichen werden: \(error.localizedDescription)"
         }
     }
 
@@ -1142,14 +1177,14 @@ final class SupabaseSyncService: SyncService {
 
     private func restEndpoint(table: String, queryItems: [URLQueryItem] = []) throws -> URL {
         guard let baseURL = configuration.supabaseURL else {
-            throw VitalPhaseError.configurationMissing("SUPABASE_URL fehlt in der Info.plist.")
+            throw VitalPhaseError.configurationMissing("Die Datenverbindung fehlt.")
         }
 
         var components = URLComponents(url: baseURL.appending(path: "rest/v1/\(table)"), resolvingAgainstBaseURL: false)
         components?.queryItems = queryItems
 
         guard let url = components?.url else {
-            throw VitalPhaseError.configurationMissing("Die Supabase REST URL konnte nicht gebaut werden.")
+            throw VitalPhaseError.configurationMissing("Die Datenverbindung konnte nicht aufgebaut werden.")
         }
         return url
     }
@@ -1183,9 +1218,9 @@ final class SupabaseSyncService: SyncService {
         guard (200..<300).contains(httpResponse.statusCode) else {
             if let apiError = try? decoder.decode(SupabaseErrorResponse.self, from: data) {
                 let message = apiError.errorDescription ?? apiError.message ?? apiError.msg ?? apiError.error
-                throw VitalPhaseError.authMessage(message ?? "Supabase Sync hat die Anfrage abgelehnt.")
+                throw VitalPhaseError.authMessage(message ?? "Der Anmeldedienst hat die Anfrage abgelehnt.")
             }
-            throw VitalPhaseError.authMessage("Supabase Sync antwortete mit Status \(httpResponse.statusCode).")
+            throw VitalPhaseError.authMessage("Der Anmeldedienst antwortete mit Status \(httpResponse.statusCode).")
         }
 
         return data
@@ -1865,7 +1900,7 @@ private enum SupabaseDateCoder {
         if let parsed = formatter(fractionalSeconds: true).date(from: value) ?? formatter(fractionalSeconds: false).date(from: value) {
             return parsed
         }
-        throw DecodingError.dataCorruptedError(in: container, debugDescription: "Ungueltiges Supabase-Datum.")
+        throw DecodingError.dataCorruptedError(in: container, debugDescription: "Ungueltiges Datum.")
     }
 
     static func encode(_ date: Date, to encoder: Encoder) throws {
@@ -1932,6 +1967,72 @@ private struct KeychainSessionStore {
         }
 
         return try JSONDecoder().decode(AppSession.self, from: data)
+    }
+
+    func clear() {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account
+        ]
+        SecItemDelete(query as CFDictionary)
+    }
+}
+
+private struct KeychainValueStore {
+    private let service: String
+    private let account: String
+
+    init(service: String, account: String) {
+        self.service = service
+        self.account = account
+    }
+
+    func save(_ value: String) throws {
+        let data = Data(value.utf8)
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account
+        ]
+
+        let update: [String: Any] = [kSecValueData as String: data]
+        let updateStatus = SecItemUpdate(query as CFDictionary, update as CFDictionary)
+        if updateStatus == errSecItemNotFound {
+            var addQuery = query
+            addQuery[kSecValueData as String] = data
+            let addStatus = SecItemAdd(addQuery as CFDictionary, nil)
+            guard addStatus == errSecSuccess else {
+                throw VitalPhaseError.authFailed
+            }
+            return
+        }
+
+        guard updateStatus == errSecSuccess else {
+            throw VitalPhaseError.authFailed
+        }
+    }
+
+    func load() throws -> String? {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
+            kSecReturnData as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne
+        ]
+
+        var item: CFTypeRef?
+        let status = SecItemCopyMatching(query as CFDictionary, &item)
+        if status == errSecItemNotFound {
+            return nil
+        }
+
+        guard status == errSecSuccess, let data = item as? Data, let value = String(data: data, encoding: .utf8) else {
+            throw VitalPhaseError.authFailed
+        }
+
+        return value
     }
 
     func clear() {

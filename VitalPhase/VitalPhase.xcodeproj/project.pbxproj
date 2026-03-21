@@ -23,6 +23,9 @@
 		A0010001000000000000000E /* AppServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010001000000000000000E /* AppServices.swift */; };
 		A0010001000000000000000F /* DailyLogRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0010001000000000000000F /* DailyLogRepository.swift */; };
 		A00100010000000000000010 /* FoodsSeed.json in Resources */ = {isa = PBXBuildFile; fileRef = B00100010000000000000010 /* FoodsSeed.json */; };
+		A00100010000000000000011 /* Inter.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B00100010000000000000014 /* Inter.ttf */; };
+		A00100010000000000000012 /* PublicSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B00100010000000000000015 /* PublicSans.ttf */; };
+		A00100010000000000000013 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B00100010000000000000016 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,6 +48,9 @@
 		B00100010000000000000011 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B00100010000000000000012 /* VitalPhase.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VitalPhase.entitlements; sourceTree = "<group>"; };
 		B00100010000000000000013 /* VitalPhase.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VitalPhase.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B00100010000000000000014 /* Inter.ttf */ = {isa = PBXFileReference; lastKnownFileType = file.ttf; path = Inter.ttf; sourceTree = "<group>"; };
+		B00100010000000000000015 /* PublicSans.ttf */ = {isa = PBXFileReference; lastKnownFileType = file.ttf; path = PublicSans.ttf; sourceTree = "<group>"; };
+		B00100010000000000000016 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -142,9 +148,20 @@
 		D00100010000000000000009 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				D00100010000000000000010 /* Fonts */,
+				B00100010000000000000016 /* Assets.xcassets */,
 				B00100010000000000000010 /* FoodsSeed.json */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		D00100010000000000000010 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				B00100010000000000000014 /* Inter.ttf */,
+				B00100010000000000000015 /* PublicSans.ttf */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 		D0010001000000000000000A /* Auth */ = {
@@ -254,6 +271,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				A00100010000000000000010 /* FoodsSeed.json in Resources */,
+				A00100010000000000000011 /* Inter.ttf in Resources */,
+				A00100010000000000000012 /* PublicSans.ttf in Resources */,
+				A00100010000000000000013 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -325,6 +345,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = VitalPhase/VitalPhase.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "";
 				"CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]" = NO;
@@ -355,6 +376,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = VitalPhase/VitalPhase.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "";
 				"CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]" = NO;

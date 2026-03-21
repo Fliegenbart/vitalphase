@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VitalPhase Profile</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#bacbbc",
+              "error-container": "#ffdad6",
+              "secondary": "#566342",
+              "on-surface": "#1b1c1a",
+              "surface-dim": "#dbdad6",
+              "tertiary-container": "#96a799",
+              "secondary-fixed": "#dae8be",
+              "on-secondary": "#ffffff",
+              "surface-container-highest": "#e3e2df",
+              "surface-container": "#efeeea",
+              "primary": "#47654d",
+              "tertiary-fixed": "#d6e7d7",
+              "surface-container-low": "#f4f4f0",
+              "primary-container": "#8aab8e",
+              "inverse-on-surface": "#f2f1ed",
+              "on-tertiary-fixed-variant": "#3b4a3f",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "on-surface-variant": "#424842",
+              "outline": "#737972",
+              "on-error": "#ffffff",
+              "on-primary-fixed-variant": "#304d36",
+              "on-tertiary-fixed": "#101f15",
+              "on-secondary-container": "#5a6745",
+              "background": "#faf9f5",
+              "surface": "#faf9f5",
+              "primary-fixed": "#c9ebcc",
+              "on-secondary-fixed": "#141f05",
+              "outline-variant": "#c2c8c0",
+              "on-primary-container": "#223f29",
+              "inverse-surface": "#2f312e",
+              "primary-fixed-dim": "#adcfb1",
+              "surface-variant": "#e3e2df",
+              "on-background": "#1b1c1a",
+              "surface-tint": "#47654d",
+              "on-error-container": "#93000a",
+              "on-secondary-fixed-variant": "#3f4b2c",
+              "on-primary": "#ffffff",
+              "on-tertiary-container": "#2e3d32",
+              "tertiary": "#526256",
+              "surface-bright": "#faf9f5",
+              "on-primary-fixed": "#04210e",
+              "inverse-primary": "#adcfb1",
+              "secondary-fixed-dim": "#becca3",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e9e8e4",
+              "secondary-container": "#d7e5bb"
+            },
+            fontFamily: {
+              "headline": ["Public Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .tonal-transition {
+        background: linear-gradient(180deg, rgba(250, 249, 245, 0.9) 0%, rgba(250, 249, 245, 0.7) 100%);
+      }
+      .premium-gradient {
+        background: linear-gradient(135deg, #47654d 0%, #8aab8e 100%);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#faf9f5]/70 dark:bg-[#1b1c1a]/70 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(27,28,26,0.04)]">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<button class="text-[#47654d] dark:text-[#8aab8e] hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-public-sans font-semibold text-lg tracking-tight text-[#47654d] dark:text-[#8aab8e]">Profile</h1>
+<button class="text-[#47654d] dark:text-[#8aab8e] hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 space-y-8 max-w-lg mx-auto">
+<!-- Account Card & Premium Badge -->
+<section class="space-y-4">
+<div class="bg-surface-container-lowest rounded-[2rem] p-6 shadow-[0_8px_32px_0_rgba(27,28,26,0.04)] relative overflow-hidden">
+<div class="flex items-center gap-5">
+<div class="w-20 h-20 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border-2 border-surface">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Portrait of a smiling mature woman with gray hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwruUNOb3kxvmixaWp8eAAfCl-MUTkKTBh76fMLz-Tcl3ASjD06X4xXWz4QQPl4ffFOStRBoxoT2MbEGtS2Urrjuvvog7gYzV4t30rEpt0FaZFX8rc03E3BYa4FXlv72I77TrHGYCW7snd7PdV2JFdZoY_xrQxOmVBiqKNzL7Y7my9qDGFOXVmDgyJu4uNqjqQDA8S8MbkTTpn6ccdlB_etiM5E6TF3ir2Lmy4DeDii9_hIDjQQeFsQ-Av-tr2f4CGptkMxMLnKIGt"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h2 class="font-headline font-bold text-2xl tracking-tight text-on-surface">Serene</h2>
+<div class="bg-[#f0e68c]/30 text-[#8b8000] px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 border border-[#f0e68c]">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+                                Pro
+                            </div>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">serene@example.com</p>
+<div class="flex gap-3 mt-3">
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center opacity-60">
+<span class="material-symbols-outlined text-sm">cloud_done</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center opacity-60">
+<span class="material-symbols-outlined text-sm">link</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Cloud Sync Bar -->
+<div class="bg-surface-container-low rounded-2xl px-5 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-medium text-secondary">Securely synced to VitalCloud</span>
+</div>
+<span class="text-[11px] text-on-surface-variant opacity-60">Last sync: 2m ago</span>
+</div>
+</section>
+<!-- Phase Selector -->
+<section class="space-y-4">
+<h3 class="font-headline font-semibold text-sm uppercase tracking-[0.15em] text-secondary px-1">Menopause Phase</h3>
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="whitespace-nowrap px-5 py-3 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-high transition-colors">Perimenopause</button>
+<button class="whitespace-nowrap px-5 py-3 rounded-full bg-surface-container text-on-surface-variant text-sm font-medium hover:bg-surface-container-high transition-colors">Menopause</button>
+<button class="whitespace-nowrap px-6 py-3 rounded-full premium-gradient text-on-primary text-sm font-semibold shadow-lg shadow-primary/20">Post-Menopause</button>
+</div>
+</section>
+<!-- Bento Grid: Daily Goals & Reminders -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Daily Goals Card -->
+<section class="bg-surface-container-low rounded-[2rem] p-6 space-y-5">
+<div class="flex items-center justify-between">
+<h3 class="font-headline font-bold text-lg text-primary">Daily Goals</h3>
+<span class="material-symbols-outlined text-primary-container">target</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">steps</span>
+</div>
+<div>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Movement</p>
+<p class="text-sm font-semibold">8,000 steps</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Hydration</p>
+<p class="text-sm font-semibold">2.0L hydration</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">self_improvement</span>
+</div>
+<div>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Mindfulness</p>
+<p class="text-sm font-semibold">15 min meditation</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Reminders Card -->
+<section class="bg-surface-container-low rounded-[2rem] p-6 flex flex-col justify-between space-y-6">
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline font-bold text-lg text-primary">Reminders</h3>
+<span class="material-symbols-outlined text-primary-container">notifications_active</span>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-4 flex items-center justify-between">
+<div class="space-y-0.5">
+<p class="text-sm font-bold text-on-surface">Daily Check-in</p>
+<p class="text-xs text-on-surface-variant">Log your symptoms</p>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative p-1 cursor-pointer">
+<div class="w-4 h-4 bg-white rounded-full ml-auto"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-4 flex items-center justify-between">
+<span class="text-sm font-semibold text-on-surface-variant">Time</span>
+<span class="font-headline font-bold text-lg text-primary tracking-tight">08:30 AM</span>
+</div>
+</section>
+</div>
+<!-- Premium Status Banner -->
+<section class="premium-gradient rounded-[2rem] p-6 text-on-primary flex items-center justify-between shadow-xl shadow-primary/10">
+<div class="space-y-1">
+<h3 class="font-headline font-bold text-xl">VitalPhase Pro</h3>
+<p class="text-xs opacity-90">Renews on Oct 12, 2024</p>
+</div>
+<button class="bg-surface-container-lowest text-primary px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm">Manage</button>
+</section>
+<!-- Actions -->
+<section class="pt-4 space-y-4">
+<button class="w-full bg-surface-container-highest text-primary font-headline font-bold py-4 rounded-2xl hover:bg-surface-container transition-colors active:scale-95 duration-200">
+                Sign Out
+            </button>
+<button class="w-full text-error/60 text-xs font-bold uppercase tracking-widest hover:text-error transition-colors">
+                Delete Account
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 flex justify-around items-center px-4 pb-safe bg-[#faf9f5]/70 dark:bg-[#1b1c1a]/70 backdrop-blur-xl rounded-t-[32px] z-50 shadow-[0_-8px_32px_0_rgba(27,28,26,0.04)]">
+<div class="flex flex-col items-center justify-center text-[#566342] opacity-70 px-4 py-1.5 hover:bg-[#efeeea] dark:hover:bg-[#2c2d2a] transition-colors active:scale-90 duration-300">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Today</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#566342] opacity-70 px-4 py-1.5 hover:bg-[#efeeea] dark:hover:bg-[#2c2d2a] transition-colors active:scale-90 duration-300">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Activity</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#566342] opacity-70 px-4 py-1.5 hover:bg-[#efeeea] dark:hover:bg-[#2c2d2a] transition-colors active:scale-90 duration-300">
+<span class="material-symbols-outlined">self_improvement</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Meditation</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#47654d] text-[#faf9f5] rounded-2xl px-4 py-1.5 active:scale-90 duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Profile</span>
+</div>
+</nav>
+</body></html>

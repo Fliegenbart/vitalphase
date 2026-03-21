@@ -5,12 +5,15 @@ struct RootView: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            Color.vitalBackground.ignoresSafeArea()
+            VitalAppBackground()
+                .ignoresSafeArea()
 
             if store.session == nil {
                 AuthView(store: store)
+                    .transition(.opacity.combined(with: .scale(scale: 0.985)))
             } else {
                 MainTabView(store: store)
+                    .transition(.opacity.combined(with: .scale(scale: 0.985)))
             }
 
             if let errorMessage = store.errorMessage {
@@ -19,14 +22,18 @@ struct RootView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
+                .transition(.move(edge: .top).combined(with: .opacity))
             } else if let statusMessage = store.statusMessage {
                 MessageBanner(text: statusMessage, tint: .green) {
                     store.dismissMessages()
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
+                .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
+        .animation(.snappy(duration: 0.28), value: store.session != nil)
+        .animation(.snappy(duration: 0.22), value: store.errorMessage != nil || store.statusMessage != nil)
         .task {
             await store.bootstrap()
         }
@@ -38,6 +45,7 @@ struct RootView: View {
         .sheet(isPresented: $store.paywallPresented) {
             PremiumView(store: store)
         }
+        .tint(.vitalPrimary)
     }
 }
 
@@ -55,7 +63,7 @@ private struct MainTabView: View {
                 .tag(AppTab.food)
 
             TrackingView(store: store)
-                .tabItem { Label("Tracking", systemImage: "waveform.path.ecg") }
+                .tabItem { Label("Verlauf", systemImage: "waveform.path.ecg") }
                 .tag(AppTab.tracking)
 
             ProfileView(store: store)
